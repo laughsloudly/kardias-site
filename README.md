@@ -30,6 +30,7 @@ No purchase is needed.
 | `@` | MX | `mx1.improvmx.com` (10), `mx2.improvmx.com` (20) | Email forwarding through ImprovMX | **Keep** |
 | `@` | TXT | `v=spf1 include:spf.improvmx.com ~all` | Lets ImprovMX send for the domain | **Keep** |
 | `@` | TXT | `NETORGFT….onmicrosoft.com` | Old Microsoft 365 (via GoDaddy) ownership record | **Keep** (harmless) |
+| `pay` | CNAME | `paylinks.commerce.godaddy.com` | GoDaddy Payments pay links (has its own certificate) | **Keep** |
 | `@` | NS | `ns45/ns46.domaincontrol.com` | GoDaddy DNS | **Keep** |
 
 No CAA records, so nothing blocks the certificate.
@@ -84,7 +85,7 @@ Then:
 4. **Edit** the `CNAME` record `www`: Value `laughsloudly.github.io`.
 5. **Delete** the `CNAME` record `ftp`.
 6. **Add** the `TXT` record from step 3: Name `_github-pages-challenge-laughsloudly` (GoDaddy adds `.kardias.com` itself), Value as shown by GitHub.
-7. **Do not touch** the `MX` records, the two `TXT` records on `@`, or the `NS`/`SOA` records. Your email depends on them.
+7. **Do not touch** the `MX` records, the two `TXT` records on `@`, the `pay` record, or the `NS`/`SOA` records. Your email and GoDaddy pay links depend on them.
 
 Do **not** publish the GoDaddy Website Builder "Coming Soon" draft: publishing it points the domain back at GoDaddy. You can delete the draft whenever you like.
 
