@@ -94,6 +94,7 @@ Do **not** publish the GoDaddy Website Builder "Coming Soon" draft: publishing i
 - On https://github.com/laughsloudly/kardias-site/settings/pages, wait for **DNS check successful**. GitHub then requests the certificate; this usually takes minutes, occasionally up to a day.
 - When the **Enforce HTTPS** box can be ticked, tick it. `http://` then redirects to `https://`, and `www` redirects to `kardias.com`.
 - If it sticks on "certificate not yet created" for over an hour after the DNS check passed: clear the Custom domain field, **Save**, type `kardias.com` again, **Save**.
+- GitHub adds `www.kardias.com` to the certificate only if `www` already pointed at `laughsloudly.github.io` when the certificate was requested. If `https://www.kardias.com` gives a certificate error while `https://kardias.com` works, do the same remove-and-re-add of the Custom domain to get a new certificate that covers both, then tick **Enforce HTTPS** again.
 
 ### 6. Check
 
